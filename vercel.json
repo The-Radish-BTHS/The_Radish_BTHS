@@ -29,6 +29,18 @@
     {
       "source": "/join-the-silly-server",
       "destination": "https://discord.gg/qwad7x9V6c"
+    },
+    {
+      "source": "/discord",
+      "destination": "https://discord.gg/uW8quCpCSX"
+    },
+    {
+      "source": "/signup",
+      "destination": "https://docs.google.com/forms/d/e/1FAIpQLScfhiwteouLAMkJ0YOgSQ8-IiYzIlInRZr7ImOgpxwKZvFvFg/viewform?usp=sf_link"
+    },
+    {
+      "source": "/test",
+      "destination": "https://www.youtube.com/watch?v=hB7CDrVnNCs"
     }
   ]
 }
