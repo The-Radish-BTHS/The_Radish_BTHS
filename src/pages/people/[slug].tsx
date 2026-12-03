@@ -18,6 +18,7 @@ import { useIsMobile } from "@hooks/useIsMobile";
 
 const Person: NextPage = () => {
   const router = useRouter();
+  const isMobile = useIsMobile();
   const { isFormer } = useIsFormer();
 
   const personQuery = trpc.person.getBySlug.useQuery({
@@ -27,7 +28,6 @@ const Person: NextPage = () => {
 
   if (person == undefined)
   {
-    const isMobile = useIsMobile();
     const textSize = isMobile ? "7rem" : "10rem";
     return (
       <Layout title="Noone" alignItems="center" justifyContent="center">
