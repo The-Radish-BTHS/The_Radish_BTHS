@@ -28,7 +28,7 @@ const Person: NextPage = () => {
 
   if (person == undefined)
   {
-    const textSize = isMobile ? "7rem" : "10rem";
+    const textSize = isMobile ? "5rem" : "7rem";
     return (
       <Layout title="Noone" alignItems="center" justifyContent="center">
         <Head>
