@@ -13,6 +13,8 @@ import { getSsgCaller } from "@lib/ssg-helper";
 import { createPublicCaller } from "@server/trpc";
 import { OnBottom } from "@components/on-bottom";
 import { useIsFormer } from "@hooks/useIsFormer";
+import Head from "next/head";
+import { useIsMobile } from "@hooks/useIsMobile";
 
 const Person: NextPage = () => {
   const router = useRouter();
@@ -22,6 +24,27 @@ const Person: NextPage = () => {
     slug: router.query.slug as string,
   });
   const person = personQuery.data;
+
+  if (person == undefined)
+  {
+    const isMobile = useIsMobile();
+    const textSize = isMobile ? "7rem" : "10rem";
+    return (
+      <Layout title="Noone" alignItems="center" justifyContent="center">
+        <Head>
+          <meta name="robots" content="noindex"/>
+        </Head>
+
+        <Text fontWeight={900} fontSize={textSize} lineHeight={textSize}>
+          Noone to see here
+        </Text>
+
+        <Text fontSize={isMobile ? "1rem" : "1.4rem"} textAlign="center" maxW="38rem" mb="2rem">
+          The person you are looking for is not here ... maybe look for people that aren&apos;t just your imagination. The Radish never lies.
+        </Text>
+      </Layout>
+    );
+  }
 
   const articlesQuery = trpc.article.getInfinite.useInfiniteQuery(
     {
