@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { SX_PRINT_ONLY } from "@theme/printing";
 import Image from "next/image";
 import { useRadishLogoImage } from "@hooks/useRadishLogoImage";
-import Head from "next/Head";
+import Head from "next/head";
 
 interface LayoutProps extends FlexProps {
   pageIndex?: number;
