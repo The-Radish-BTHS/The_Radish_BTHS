@@ -7,19 +7,23 @@ import { useEffect, useState } from "react";
 import { SX_PRINT_ONLY } from "@theme/printing";
 import Image from "next/image";
 import { useRadishLogoImage } from "@hooks/useRadishLogoImage";
+import Head from "next/Head";
 
 interface LayoutProps extends FlexProps {
   pageIndex?: number;
   title?: string;
   header?: string;
   imgUrl?: string;
+  noindex?: boolean;
 }
 
 const Layout: React.FC<React.PropsWithChildren<LayoutProps>> = ({
   pageIndex,
   title,
   imgUrl,
+  noindex,
   header,
+  noindex,
   children,
   ...rest
 }) => {
@@ -42,6 +46,11 @@ const Layout: React.FC<React.PropsWithChildren<LayoutProps>> = ({
         }
         imgUrl={imgUrl}
       />
+      <Head>
+        {noindex && (
+          <meta name="robots" content="noindex, nofollow"/>
+        )}
+      </Head>
       <Topbar image={image} />
       <Flex
         w={{ base: "100%", lg: "65rem" }}

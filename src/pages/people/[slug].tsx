@@ -13,7 +13,6 @@ import { getSsgCaller } from "@lib/ssg-helper";
 import { createPublicCaller } from "@server/trpc";
 import { OnBottom } from "@components/on-bottom";
 import { useIsFormer } from "@hooks/useIsFormer";
-import Head from "next/head";
 import { useIsMobile } from "@hooks/useIsMobile";
 
 const Person: NextPage = () => {
@@ -30,10 +29,7 @@ const Person: NextPage = () => {
   {
     const textSize = isMobile ? "5rem" : "7rem";
     return (
-      <Layout title="Noone" alignItems="center" justifyContent="center">
-        <Head>
-          <meta name="robots" content="noindex"/>
-        </Head>
+      <Layout title="Noone" alignItems="center" justifyContent="center" noindex>
 
         <Text fontWeight={900} fontSize={textSize} lineHeight={textSize}>
           Noone to see here

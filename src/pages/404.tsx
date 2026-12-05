@@ -2,16 +2,12 @@ import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import Layout from "@components/layout/layout";
 import Link from "@components/link";
 import { useIsMobile } from "@hooks/useIsMobile";
-import Head from "next/head";
 
 const Error404: React.FC = () => {
   const isMobile = useIsMobile();
   const textSize = isMobile ? "7rem" : "10rem";
   return (
-    <Layout title="Oops!" alignItems="center" justifyContent="center">
-      <Head>
-        <meta name="robots" content="noindex"/>
-      </Head>
+    <Layout title="Oops!" alignItems="center" justifyContent="center" noindex>
       <Flex h={isMobile ? "10rem" : "15rem"} alignItems="flex-end" mb="2.5rem">
         <Text fontWeight={900} fontSize={textSize} lineHeight={textSize}>
           4
