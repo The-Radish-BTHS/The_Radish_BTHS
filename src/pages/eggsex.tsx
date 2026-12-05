@@ -5,6 +5,7 @@ import MasonryLayout from "@components/masonry/masonry-layout";
 import { useCanAccess } from "@hooks/useCanAccess";
 import { trpc } from "@lib/trpc";
 import { NextPage } from "next";
+import Link from "@components/link";
 import Button from "@components/button";
 
 const Eggsex: NextPage = () => {
@@ -21,7 +22,7 @@ const Eggsex: NextPage = () => {
             </Text>
           </Flex>
           <Button mt="16" w="80" mx="auto">
-            <link href="/change-role">Change someone&apos;s role</link>
+            <Link href="/change-role">Change someone&apos;s role</Link>
           </Button>
         </>
       ) : (
