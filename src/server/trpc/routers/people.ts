@@ -183,4 +183,20 @@ export const peopleRouter = t.router({
         nextCursor,
       };
     }),
+  
+  changeisExec: execProcedure
+    .input(
+      z.object({
+        slug: z.string(),
+        isExec: z.boolean(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return await ctx.prisma.person.update({
+        where: { slug: input.slug },
+        data: {
+          isExec: input.isExec
+        },
+      });
+    }),
 });
