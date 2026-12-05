@@ -23,7 +23,6 @@ const Layout: React.FC<React.PropsWithChildren<LayoutProps>> = ({
   imgUrl,
   noindex,
   header,
-  noindex,
   children,
   ...rest
 }) => {
