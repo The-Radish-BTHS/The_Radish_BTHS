@@ -5,10 +5,9 @@ import MasonryLayout from "@components/masonry/masonry-layout";
 import { useCanAccess } from "@hooks/useCanAccess";
 import { trpc } from "@lib/trpc";
 import { NextPage } from "next";
+import Button from "@components/button";
 
 const Eggsex: NextPage = () => {
-  const editedQuery = trpc.article.getEdited.useQuery();
-  const editedArticles = editedQuery.data;
   const { canAccess } = useCanAccess();
 
   return (
@@ -16,16 +15,14 @@ const Eggsex: NextPage = () => {
       {canAccess("exec") ? (
         <>
           <Flex flexDir="column">
-            <Heading textAlign="center">Edited articles</Heading>
+            <Heading textAlign="center" w="100%">Dashboard of execution</Heading>
             <Text textAlign="center" mb="2rem">
-              They&apos;ve been edited. What now?
+              The dashboard for executing many different functions
             </Text>
-            <MasonryLayout>
-              {editedArticles?.map((article, i) => (
-                <Articard {...article} key={i} mb="1.5rem" w="100%" />
-              ))}
-            </MasonryLayout>
           </Flex>
+          <Button mt="16" w="80" mx="auto">
+            <link href="/change-role">Change someone&apos;s role</link>
+          </Button>
         </>
       ) : (
         <Flex
