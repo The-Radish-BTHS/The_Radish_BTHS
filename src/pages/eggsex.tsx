@@ -21,10 +21,13 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  const { data: user, refetch: getUser, isLoading} = trpc.user.getById.useQuery({id: (data?.userId ?? "")}, {enabled: false})
+  const [personId, setPersonId] = useState<string>();
+
+  const { data: user, refetch: getUser } = trpc.user.getById.useQuery({id: (data?.userId ?? "")}, {enabled: false});
+  const { data: person, refetch: getPerson } = trpc.person.getById.useQuery({id: (personId ?? "")}, {enabled: false});
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE);
-  const [isExec, setisExec] = useState(false);
+  const [isExec, setisExec] = useState<boolean>(false);
 
   return (
     <Layout title="Eggsex">
@@ -59,8 +62,13 @@ const Eggsex: NextPage = () => {
                   getUser();
                   if ((user !== undefined) && (user !== null))
                   {
-                    setPermission(user.permission);
-                    setisExec(user.person.isExec);
+                    setPersonId(user.personId);
+                    getPerson();
+                    if ((person !== undefined) && (person !== null))
+                    {
+                      setPermission(user.permission);
+                      setisExec(person.isExec);
+                    }
                   }
                 }}>
                 {users
