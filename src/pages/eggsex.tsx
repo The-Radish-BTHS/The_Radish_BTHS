@@ -122,7 +122,6 @@ const Eggsex: NextPage = () => {
                 Shows as executive
               </Checkbox>
               <Button
-                mt="3rem"
                 width="20rem"
                 onClick={() => onOpen()}
                 disabled={!(data?.userId && data.newRole)}>
