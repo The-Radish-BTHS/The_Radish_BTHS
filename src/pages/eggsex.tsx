@@ -23,7 +23,7 @@ const Eggsex: NextPage = () => {
 
   const { data: user, refetch: getUser, isLoading} = trpc.user.getById.useQuery({id: (data?.userId ?? "")}, {enabled: false})
 
-  const [permission, setPermission] = useState(UserPermission.NORMIE);
+  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE);
   const [isExec, setisExec] = useState(false);
 
   return (
@@ -59,7 +59,7 @@ const Eggsex: NextPage = () => {
                   getUser();
                   if ((user !== undefined) && (user !== null))
                   {
-                    setPermission(user.permission);
+                    setPermission(SetStateAction<user.permission>);
                     setisExec(user.person.isExec);
                   }
                 }}>
