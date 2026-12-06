@@ -67,6 +67,8 @@ const Eggsex: NextPage = () => {
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
+                      console.log(user);
+                      console.log(person);
                     }
                   }
                 }}>
@@ -109,7 +111,7 @@ const Eggsex: NextPage = () => {
                 <option value={UserPermission.TEAMS_MEMBER}>Both Teams</option>
                 <option value={UserPermission.EXEC}>Executive</option>
               </Select>
-              <Checkbox isChecked={isExec} onChange={(e) => setisExec(e.target.checked)}>
+              <Checkbox isChecked={isExec} onChange={(e) => setisExec(e.target.checked)} colorScheme="black">
                 Shows as executive
               </Checkbox>
             </Flex>
