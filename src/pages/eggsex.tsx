@@ -44,7 +44,7 @@ const Eggsex: NextPage = () => {
             </ModalBody>
 
             <ModalFooter>
-              <Button onclick={() => {
+              <Button onClick={() => {
                 //stuff
               }}>
                 Confirm changes
