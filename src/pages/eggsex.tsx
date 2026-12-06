@@ -12,6 +12,7 @@ import { Person, User, UserPermission } from "@prisma/client";
 const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
   const users = usersQuery.data || [];
+  const utils = trpc.useUtils(); //good naming conventions be damned I guess
 
   const [data, setData] = useState<{
     userId?: string;
@@ -20,11 +21,6 @@ const Eggsex: NextPage = () => {
     currentisExec?: boolean;
     newisExec?: boolean;
   }>();
-
-  const [personId, setPersonId] = useState<string>();
-
-  const { data: user, refetch: getUser } = trpc.user.getById.useQuery({id: (data?.userId ?? "")}, {enabled: false});
-  const { data: person, refetch: getPerson } = trpc.person.getById.useQuery({id: (personId ?? "")}, {enabled: false});
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE);
   const [isExec, setisExec] = useState<boolean>(false);
@@ -51,19 +47,19 @@ const Eggsex: NextPage = () => {
                 variant="flushed"
                 borderColor="black"
                 w="15rem"
-                onChange={(e) => {
+                onChange={async (e) => {
                   const new_data = JSON.parse(e.target.value);
                   setData({
                     ...data,
                     userId: new_data.id,
                     currentRole: new_data.role,
                   });
-                  getUser();
+                  const user = await utils.user.getById.fetch({id: new_data.id,});
                   console.log(user);
+
                   if ((user !== undefined) && (user !== null))
                   {
-                    setPersonId(user.personId);
-                    getPerson();
+                    const person = await utils.person.getById.fetch({id: user.personId,});
                     console.log(person);
                     if ((person !== undefined) && (person !== null))
                     {
