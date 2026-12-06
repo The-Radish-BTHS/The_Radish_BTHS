@@ -89,7 +89,7 @@ const Eggsex: NextPage = () => {
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
-                      setData({...data, currentssExec: person.isExec});
+                      setData({...data, currentisExec: person.isExec});
                     }
                   }
                 }}>
