@@ -57,7 +57,7 @@ const Eggsex: NextPage = () => {
                     currentisExec: new_data.isExec,
                   });
                   getUser();
-                  if (user !== undefined)
+                  if ((user !== undefined) && (user !== null))
                   {
                     setPermission(user.permission);
                     setisExec(user.person.isExec);
