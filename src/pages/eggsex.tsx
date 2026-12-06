@@ -59,16 +59,16 @@ const Eggsex: NextPage = () => {
                     currentRole: new_data.role,
                   });
                   getUser();
+                  console.log(user);
                   if ((user !== undefined) && (user !== null))
                   {
                     setPersonId(user.personId);
                     getPerson();
+                    console.log(person);
                     if ((person !== undefined) && (person !== null))
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
-                      console.log(user);
-                      console.log(person);
                     }
                   }
                 }}>
