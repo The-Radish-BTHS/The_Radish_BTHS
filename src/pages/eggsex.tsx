@@ -57,7 +57,6 @@ const Eggsex: NextPage = () => {
                     ...data,
                     userId: new_data.id,
                     currentRole: new_data.role,
-                    currentisExec: new_data.isExec,
                   });
                   getUser();
                   if ((user !== undefined) && (user !== null))
@@ -84,7 +83,6 @@ const Eggsex: NextPage = () => {
                       value={JSON.stringify({
                         id: user.id,
                         role: user.permission,
-                        isExec: user.person.isExec,
                       })}
                       key={i}>
                       {user.name} - {user.email}
