@@ -1,4 +1,4 @@
-import { Divider, Flex, Heading, Text, Accordion, Select, Checkbox } from "@chakra-ui/react";
+import { Divider, Flex, Heading, Text, Accordion, Select, Checkbox, useDisclosure } from "@chakra-ui/react";
 import Articard from "@components/cards/articard";
 import Layout from "@components/layout/layout";
 import MasonryLayout from "@components/masonry/masonry-layout";
@@ -8,6 +8,7 @@ import Collapse from "@components/collapse";
 import RequiredUserWrapper from "@components/required-user-wrapper";
 import { useState } from "react";
 import { Person, User, UserPermission } from "@prisma/client";
+import Button from "@components/button";
 
 const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
@@ -24,6 +25,8 @@ const Eggsex: NextPage = () => {
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE);
   const [isExec, setisExec] = useState<boolean>(false);
+
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
     <Layout title="Eggsex">
@@ -109,10 +112,22 @@ const Eggsex: NextPage = () => {
               </Select>
               <Checkbox
                 isChecked={isExec} onChange={(e) => setisExec(e.target.checked)}
-                bg="white" borderColor="black" iconColor="black"
-                _checked={{color: "black"}}>
+                sx={{
+                  ".chakra-checkbox__control": {
+                    backgroundColor: "white !important",
+                    borderColor: "black !important",
+                    color: "black !important",
+                  }
+                }}>
                 Shows as executive
               </Checkbox>
+              <Button
+                mt="3rem"
+                width="20rem"
+                onClick={() => onOpen()}
+                disabled={!(data?.userId && data.newRole)}>
+                Save info
+              </Button>
             </Flex>
           </Collapse>
         </Accordion>
