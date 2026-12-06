@@ -1,4 +1,4 @@
-import { Divider, Flex, Heading, Text, Accordion, Select, Checkbox, useDisclosure } from "@chakra-ui/react";
+import { Divider, Flex, Heading, Text, Accordion, Select, Checkbox, useDisclosure, Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton } from "@chakra-ui/react";
 import Articard from "@components/cards/articard";
 import Layout from "@components/layout/layout";
 import MasonryLayout from "@components/masonry/masonry-layout";
@@ -23,14 +23,35 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE);
-  const [isExec, setisExec] = useState<boolean>(false);
+  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //current permission in database
+  const [isExec, setisExec] = useState<boolean>(false); //current isExec in database
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
     <Layout title="Eggsex">
       <RequiredUserWrapper roleNeeded="exec">
+        <Modal isOpen={isOpen} onClose={onClose}>
+          <ModalOverlay/>
+          <ModalContent>
+            <ModalHeader>Confirm change?</ModalHeader>
+            <ModalCloseButton/>
+
+            <ModalBody>
+              <Text>You are changing</Text>
+              <Text>{String(permission) ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
+              <Text>{String(isExec) ?? "ERROR"} --&gt; {String(data?.newisExec) ?? "No change"}</Text>
+            </ModalBody>
+
+            <ModalFooter>
+              <Button onclick={() => {
+                //stuff
+              }}>
+                Confirm changes
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
         <Flex flexDir="column">
           <Heading textAlign="center" w="100%">Dashboard of execution</Heading>
           <Text textAlign="center" mb="2rem">
@@ -79,14 +100,14 @@ const Eggsex: NextPage = () => {
                     if (keyA > keyB) return 1;
                     return 0;
                   })
-                  .map((user, i) => (
+                  .map((user_i, i) => (
                     <option
                       value={JSON.stringify({
                         id: user.id,
                         role: user.permission,
                       })}
                       key={i}>
-                      {user.name} - {user.email}
+                      {user_i.name} - {user_i.email}
                     </option>
                   ))}
               </Select>
@@ -111,7 +132,7 @@ const Eggsex: NextPage = () => {
                 <option value={UserPermission.EXEC}>Executive</option>
               </Select>
               <Checkbox
-                isChecked={isExec} onChange={(e) => setisExec(e.target.checked)}
+                isChecked={isExec} onChange={(e) => setData({...data, newisExec: e.target.checked})}
                 sx={{
                   ".chakra-checkbox__control": {
                     backgroundColor: "white !important",
@@ -124,7 +145,7 @@ const Eggsex: NextPage = () => {
               <Button
                 width="20rem"
                 onClick={() => onOpen()}
-                disabled={!(data?.userId && data.newRole)}>
+                disabled={!(data?.userId && (data.newRole || (isExec === data.currentisExec)))}>
                 Save info
               </Button>
             </Flex>
