@@ -59,7 +59,7 @@ const Eggsex: NextPage = () => {
                   getUser();
                   if ((user !== undefined) && (user !== null))
                   {
-                    setPermission(SetStateAction<user.permission>);
+                    setPermission(user.permission);
                     setisExec(user.person.isExec);
                   }
                 }}>
