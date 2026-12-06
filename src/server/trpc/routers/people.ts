@@ -16,6 +16,18 @@ export const peopleRouter = t.router({
         where: { slug: input.slug },
       });
     }),
+  
+  getById: t.procedure
+    .input(
+      z.object({
+        id: z.string(),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      return await ctx.prisma.person.findUnique({
+        where: { id: input.id },
+      });
+    }),
 
   getAll: t.procedure
     .input(
@@ -187,13 +199,13 @@ export const peopleRouter = t.router({
   changeisExec: execProcedure
     .input(
       z.object({
-        slug: z.string(),
+        id: z.string(),
         isExec: z.boolean(),
       })
     )
     .mutation(async ({ ctx, input }) => {
       return await ctx.prisma.person.update({
-        where: { slug: input.slug },
+        where: { id: input.id },
         data: {
           isExec: input.isExec
         },
