@@ -1,4 +1,4 @@
-import { Divider, Flex, Heading, Text, Accordion, Select } from "@chakra-ui/react";
+import { Divider, Flex, Heading, Text, Accordion, Select, Checkbox } from "@chakra-ui/react";
 import Articard from "@components/cards/articard";
 import Layout from "@components/layout/layout";
 import MasonryLayout from "@components/masonry/masonry-layout";
@@ -7,6 +7,7 @@ import { NextPage } from "next";
 import Collapse from "@components/collapse";
 import RequiredUserWrapper from "@components/required-user-wrapper";
 import { useState } from "react";
+import { Person, User, UserPermission } from "@prisma/client";
 
 const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
@@ -19,6 +20,11 @@ const Eggsex: NextPage = () => {
     currentisExec?: boolean;
     newisExec?: boolean;
   }>();
+
+  const { data: user, refetch: getUser, isLoading} = trpc.user.getById.useQuery({id: data.userId}, {enabled: false})
+
+  const [permission, setPermission] = useState(UserPermission.NORMIE);
+  const [isExec, setisExec] = useState(false);
 
   return (
     <Layout title="Eggsex">
@@ -50,6 +56,9 @@ const Eggsex: NextPage = () => {
                     currentRole: new_data.role,
                     currentisExec: new_data.isExec,
                   });
+                  getUser();
+                  setPermission(user.permission);
+                  setisExec(user.person.isExec);
                 }}>
                 {users
                   .sort(function (a, b) {
@@ -71,6 +80,29 @@ const Eggsex: NextPage = () => {
                     </option>
                   ))}
               </Select>
+            </Flex>
+            <Flex
+              alignItems="center"
+              gap="1rem"
+              mt="1rem"
+              w="30rem"
+              justifyContent="space-between">
+              <Text>Roles: </Text>
+              <Select
+                value={permission}
+                variant="flushed"
+                borderColor="black"
+                w="15rem"
+                onChange={(e) => setData({ ...data, newRole: e.target.value })}>
+                <option value={UserPermission.NORMIE}>Normie (lame)</option>
+                <option value={UserPermission.ARTIST}>Graphics Team</option>
+                <option value={UserPermission.EDITOR}>Editing Team</option>
+                <option value={UserPermission.TEAMS_MEMBER}>Both Teams</option>
+                <option value={UserPermission.EXEC}>Executive</option>
+              </Select>
+              <Checkbox isChecked={isExec} onChange={(e) => setisExec(e.target.checked)}>
+                Shows as executive
+              </Checkbox>
             </Flex>
           </Collapse>
         </Accordion>
