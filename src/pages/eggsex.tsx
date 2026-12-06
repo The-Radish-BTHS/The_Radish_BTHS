@@ -21,7 +21,7 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  const { data: user, refetch: getUser, isLoading} = trpc.user.getById.useQuery({id: data.userId}, {enabled: false})
+  const { data: user, refetch: getUser, isLoading} = trpc.user.getById.useQuery({id: data.userId ?? ""}, {enabled: false})
 
   const [permission, setPermission] = useState(UserPermission.NORMIE);
   const [isExec, setisExec] = useState(false);
