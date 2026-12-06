@@ -23,8 +23,8 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //current permission in database
-  const [isExec, setisExec] = useState<boolean>(false); //current isExec in database
+  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
+  const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
@@ -39,8 +39,8 @@ const Eggsex: NextPage = () => {
 
             <ModalBody>
               <Text>You are changing</Text>
-              <Text>{String(permission) ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
-              <Text>{String(isExec) ?? "ERROR"} --&gt; {String(data?.newisExec) ?? "No change"}</Text>
+              <Text>{String(data?.currentRole) ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
+              <Text>{String(data?.currentisExec) ?? "ERROR"} --&gt; {String(data?.newisExec) ?? "No change"}</Text>
             </ModalBody>
 
             <ModalFooter>
@@ -89,6 +89,7 @@ const Eggsex: NextPage = () => {
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
+                      setData({...data, currentIsExec: person.isExec});
                     }
                   }
                 }}>
