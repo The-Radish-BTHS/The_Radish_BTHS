@@ -103,8 +103,8 @@ const Eggsex: NextPage = () => {
                   .map((user_i, i) => (
                     <option
                       value={JSON.stringify({
-                        id: user.id,
-                        role: user.permission,
+                        id: user_i.id,
+                        role: user_i.permission,
                       })}
                       key={i}>
                       {user_i.name} - {user_i.email}
