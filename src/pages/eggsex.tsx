@@ -57,8 +57,8 @@ const Eggsex: NextPage = () => {
                     currentisExec: new_data.isExec,
                   });
                   getUser();
-                  setPermission(user?.permission ?? "");
-                  setisExec(user?.person.isExec ?? "");
+                  setPermission(user?.permission);
+                  setisExec(user?.person.isExec);
                 }}>
                 {users
                   .sort(function (a, b) {
