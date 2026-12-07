@@ -91,7 +91,7 @@ const Eggsex: NextPage = () => {
                     "ARTIST",
                     "TEAMS_MEMBER",
                     "EXEC",
-                  ].includes(data.newRole)
+                  ].includes(data.newRole ?? "")
                 )
                   return;
 
