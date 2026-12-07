@@ -1,4 +1,21 @@
-import { Divider, Flex, Heading, Text, Accordion, Select, Checkbox, useDisclosure, Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton } from "@chakra-ui/react";
+import {
+  Divider,
+  Flex,
+  Heading,
+  Text,
+  Accordion,
+  Select,
+  Checkbox,
+  useDisclosure,
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  ModalCloseButton,
+  useToast
+} from "@chakra-ui/react";
 import Articard from "@components/cards/articard";
 import Layout from "@components/layout/layout";
 import MasonryLayout from "@components/masonry/masonry-layout";
@@ -14,6 +31,27 @@ const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
   const users = usersQuery.data || [];
   const utils = trpc.useUtils(); //good naming conventions be damned I guess
+  const toast = useToast();
+  const changePermission = trpc.user.changePermission.useMutation({
+    onError(err) {
+      toast({
+        title: `User Change Role errror ${err.data?.httpStatus}: ${err.message}`,
+        status: "error",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+    onSuccess() {
+      toast({
+        title: "Role changed successfully!",
+        status: "success",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+  });
 
   const [data, setData] = useState<{
     userId?: string;
@@ -23,7 +61,7 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
+  const [permission, setPermission] = useState<String>(String(UserPermission.NORMIE)); //state of permission detector
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
 
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -39,13 +77,41 @@ const Eggsex: NextPage = () => {
 
             <ModalBody>
               <Text>You are changing</Text>
-              <Text>{String(data?.currentRole) ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
+              <Text>{data?.currentRole ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
               <Text>{String(data?.currentisExec) ?? "ERROR"} --&gt; {String(data?.newisExec) ?? "No change"}</Text>
             </ModalBody>
 
             <ModalFooter>
               <Button onClick={() => {
-                //stuff
+                if (!(data?.userId && (data.newRole || (data.currentisExec !== data.newisExec)))) return;
+                if (
+                  ![
+                    "NORMIE",
+                    "EDITOR",
+                    "ARTIST",
+                    "TEAMS_MEMBER",
+                    "EXEC",
+                  ].includes(data.newRole)
+                )
+                  return;
+
+                if (data?.newRole !== data?.currentRole)
+                {
+                  changePermission.mutate({
+                    userId: data?.userId,
+                    permission: data.newRole as
+                      | "NORMIE"
+                      | "EDITOR"
+                      | "ARTIST"
+                      | "TEAMS_MEMBER"
+                      | "EXEC",
+                  });
+                }
+                if (data?.currentisExec !== data?.newisExec)
+                {
+                  //change isExec
+                }
+                onClose();
               }}>
                 Confirm changes
               </Button>
