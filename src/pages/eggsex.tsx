@@ -61,7 +61,7 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  const [permission, setPermission] = useState<String>(String(UserPermission.NORMIE)); //state of permission detector
+  const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
 
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -191,7 +191,7 @@ const Eggsex: NextPage = () => {
                 variant="flushed"
                 borderColor="black"
                 w="15rem"
-                onChange={(e) => {setData({ ...data, newRole: e.target.value }); setPermission(e.target.value);}}>
+                onChange={(e) => {setData({ ...data, newRole: e.target.value }); setPermission(e.target.value as UserPermission);}}>
                 <option value={UserPermission.NORMIE}>Normie (lame)</option>
                 <option value={UserPermission.ARTIST}>Graphics Team</option>
                 <option value={UserPermission.EDITOR}>Editing Team</option>
