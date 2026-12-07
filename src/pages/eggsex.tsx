@@ -125,7 +125,7 @@ const Eggsex: NextPage = () => {
                 variant="flushed"
                 borderColor="black"
                 w="15rem"
-                onChange={(e) => setData({ ...data, newRole: e.target.value })}>
+                onChange={(e) => {setData({ ...data, newRole: e.target.value }); setPermission(e.target.value);}}>
                 <option value={UserPermission.NORMIE}>Normie (lame)</option>
                 <option value={UserPermission.ARTIST}>Graphics Team</option>
                 <option value={UserPermission.EDITOR}>Editing Team</option>
@@ -133,7 +133,7 @@ const Eggsex: NextPage = () => {
                 <option value={UserPermission.EXEC}>Executive</option>
               </Select>
               <Checkbox
-                isChecked={isExec} onChange={(e) => setData({...data, newisExec: e.target.checked})}
+                isChecked={isExec} onChange={(e) => {setData({...data, newisExec: e.target.checked}); setisExec(e.target.checked);}}
                 sx={{
                   ".chakra-checkbox__control": {
                     backgroundColor: "white !important",
