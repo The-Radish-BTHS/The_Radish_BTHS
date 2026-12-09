@@ -133,7 +133,7 @@ const Eggsex: NextPage = () => {
                 {
                   changeIsExec.mutate({
                     id: personId,
-                    isExec: data.newisExec,
+                    isExec: data?.newisExec as boolean,
                   });
                 }
                 onClose();
