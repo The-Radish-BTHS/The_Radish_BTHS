@@ -32,6 +32,26 @@ const Eggsex: NextPage = () => {
   const users = usersQuery.data || [];
   const utils = trpc.useUtils(); //good naming conventions be damned I guess
   const toast = useToast();
+  const changeIsExec = trpc.person.changeisExec.useMutation({
+    onError(err) {
+      toast({
+        title: `User isExec change errror ${err.data?.httpStatus}: ${err.message}`,
+        status: "error",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+    onSuccess() {
+      toast({
+        title: "isExec changed successfully!",
+        status: "success",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+  });
   const changePermission = trpc.user.changePermission.useMutation({
     onError(err) {
       toast({
@@ -60,6 +80,8 @@ const Eggsex: NextPage = () => {
     currentisExec?: boolean;
     newisExec?: boolean;
   }>();
+
+  let personId: String;
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
@@ -109,7 +131,10 @@ const Eggsex: NextPage = () => {
                 }
                 if (data?.currentisExec !== data?.newisExec)
                 {
-                  //change isExec
+                  changeIsExec.mutate({
+                    id: personId,
+                    isExec: data.newisExec,
+                  });
                 }
                 onClose();
               }}>
@@ -147,10 +172,12 @@ const Eggsex: NextPage = () => {
                   const user = await utils.user.getById.fetch({id: new_data.id,});
                   console.log(user);
 
+                  //typescript doesn't want null references i guess
                   if ((user !== undefined) && (user !== null))
                   {
                     const person = await utils.person.getById.fetch({id: user.personId,});
                     console.log(person);
+                    personId = user.personId;
                     if ((person !== undefined) && (person !== null))
                     {
                       setPermission(user.permission);
@@ -212,7 +239,7 @@ const Eggsex: NextPage = () => {
               <Button
                 width="20rem"
                 onClick={() => onOpen()}
-                disabled={!(data?.userId && (data.newRole || (isExec === data.currentisExec)))}>
+                disabled={!(data?.userId && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec)))}>
                 Save info
               </Button>
             </Flex>
