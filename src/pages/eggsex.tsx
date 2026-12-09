@@ -81,7 +81,7 @@ const Eggsex: NextPage = () => {
     newisExec?: boolean;
   }>();
 
-  let personId: String;
+  let personId: string;
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
