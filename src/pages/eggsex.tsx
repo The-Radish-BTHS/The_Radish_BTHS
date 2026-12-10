@@ -122,7 +122,7 @@ const Eggsex: NextPage = () => {
             <ModalBody>
               <Text>You are changing</Text>
               <Text>{data?.currentRole ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
-              <Text>{String(data?.currentisExec) ?? "ERROR"} --&gt; {String(data?.newisExec ?? "No change")}</Text>
+              <Text>{data?.currentisExec ?? "ERROR" ? "exec stamp" : "no exec stamp"} --&gt; {data?.newisExec ?? "No change"  ? "exec stamp" : "no exec stamp"}</Text>
               <Text>{data?.currentPosition ?? "ERROR"} --&gt; {data?.newPosition ?? "No change"}</Text>
             </ModalBody>
 
