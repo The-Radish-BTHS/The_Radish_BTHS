@@ -211,4 +211,20 @@ export const peopleRouter = t.router({
         },
       });
     }),
+  
+  changePosition: execProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        position: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return await ctx.prisma.person.update({
+        where: { id: input.id },
+        data: {
+          position: input.position
+        },
+      });
+    }),
 });

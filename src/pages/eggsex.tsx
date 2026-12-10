@@ -52,6 +52,26 @@ const Eggsex: NextPage = () => {
       });
     },
   });
+  const changePosition = trpc.person.changePosition.useMutation({
+    onError(err) {
+      toast({
+        title: `Position change errror ${err.data?.httpStatus}: ${err.message}`,
+        status: "error",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+    onSuccess() {
+      toast({
+        title: "Position changed successfully!",
+        status: "success",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+  });
   const changePermission = trpc.user.changePermission.useMutation({
     onError(err) {
       toast({
@@ -141,7 +161,10 @@ const Eggsex: NextPage = () => {
                 }
                 if (data?.currentPosition !== data?.newPosition)
                 {
-                  //change position here
+                  changePosition.mutate({
+                    id: person.id,
+                    position: data?.newPosition as string,
+                  });
                 }
                 onClose();
               }}>
