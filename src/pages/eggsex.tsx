@@ -214,11 +214,10 @@ const Eggsex: NextPage = () => {
               </Select>
             </Flex>
             <Flex
-              alignItems="center"
+              alignItems="left"
               gap="1rem"
               mt="1rem"
-              w="30rem"
-              justifyContent="space-between">
+              justifyContent="left">
               <Text>Permission: </Text>
               <Select
                 value={permission}
@@ -261,7 +260,7 @@ const Eggsex: NextPage = () => {
               alignItems="center"
               gap="1rem"
               mt="1rem"
-              w="30rem"
+              w="40rem"
               justifyContent="space-between">
                 <Text>
                   Permissions determine what dashboards the person can access.
