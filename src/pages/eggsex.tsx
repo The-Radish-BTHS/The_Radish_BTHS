@@ -14,11 +14,10 @@ import {
   ModalBody,
   ModalFooter,
   ModalCloseButton,
-  useToast
+  useToast,
+  Input
 } from "@chakra-ui/react";
-import Articard from "@components/cards/articard";
 import Layout from "@components/layout/layout";
-import MasonryLayout from "@components/masonry/masonry-layout";
 import { trpc } from "@lib/trpc";
 import { NextPage } from "next";
 import Collapse from "@components/collapse";
@@ -26,6 +25,7 @@ import RequiredUserWrapper from "@components/required-user-wrapper";
 import { useState } from "react";
 import { Person, User, UserPermission } from "@prisma/client";
 import Button from "@components/button";
+import PersonCard from "@components/cards/person-card";
 
 const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
@@ -79,12 +79,15 @@ const Eggsex: NextPage = () => {
     newRole?: string;
     currentisExec?: boolean;
     newisExec?: boolean;
+    currentPosition?: string;
+    newPosition?: string;
   }>();
 
-  let personId: string;
+  let person: any;
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
+  const [position, setPosition] = useState<string>("N/A"); //state of position text box
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
@@ -105,7 +108,7 @@ const Eggsex: NextPage = () => {
 
             <ModalFooter>
               <Button onClick={() => {
-                if (!(data?.userId && (data.newRole || (data.currentisExec !== data.newisExec)))) return;
+                if (!(data?.userId && ((data?.newRole !== data?.currentRole) || (data?.newisExec !== data?.currentisExec) || (data?.newPosition as string !== data?.currentPosition)))) return;
                 if (
                   ![
                     "NORMIE",
@@ -132,9 +135,13 @@ const Eggsex: NextPage = () => {
                 if (data?.currentisExec !== data?.newisExec)
                 {
                   changeIsExec.mutate({
-                    id: personId,
+                    id: person.id,
                     isExec: data?.newisExec as boolean,
                   });
+                }
+                if (data?.currentPosition !== data?.newPosition)
+                {
+                  //change position here
                 }
                 onClose();
               }}>
@@ -175,14 +182,14 @@ const Eggsex: NextPage = () => {
                   //typescript doesn't want null references i guess
                   if ((user !== undefined) && (user !== null))
                   {
-                    const person = await utils.person.getById.fetch({id: user.personId,});
+                    person = await utils.person.getById.fetch({id: user.personId,});
                     console.log(person);
-                    personId = user.personId;
                     if ((person !== undefined) && (person !== null))
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
                       setData({...data, currentisExec: person.isExec});
+                      setPosition(person.position);
                     }
                   }
                 }}>
@@ -212,7 +219,7 @@ const Eggsex: NextPage = () => {
               mt="1rem"
               w="30rem"
               justifyContent="space-between">
-              <Text>Roles: </Text>
+              <Text>Permission: </Text>
               <Select
                 value={permission}
                 variant="flushed"
@@ -236,12 +243,32 @@ const Eggsex: NextPage = () => {
                 }}>
                 Shows as executive
               </Checkbox>
+              <Text>Position:</Text>
+              <Input
+                value={position}
+                variant="outline"
+                size="md"
+                onChange={(e) => {setData({...data, newPosition: e.target.value}); setPosition(e.target.value);}}
+              />
               <Button
                 width="20rem"
                 onClick={() => onOpen()}
-                disabled={!(data?.userId && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec)))}>
+                disabled={!(data?.userId && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}>
                 Save info
               </Button>
+            </Flex>
+            <Flex
+              alignItems="center"
+              gap="1rem"
+              mt="1rem"
+              w="30rem"
+              justifyContent="space-between">
+                <Text>
+                  Permissions determine what dashboards the person can access.
+                  Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page.
+                  Position is the position that is actually shown on the people page.
+                </Text>
+                <PersonCard position={position} isExec={isExec} {...person} styles={{ mb: "2rem" }} />
             </Flex>
           </Collapse>
         </Accordion>
