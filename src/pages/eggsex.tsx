@@ -131,7 +131,7 @@ const Eggsex: NextPage = () => {
                 console.log(data);
                 if (!(data?.userId && ((data?.newRole !== data?.currentRole) || (data?.newisExec !== data?.currentisExec) || (data?.newPosition as string !== data?.currentPosition)))) return;
 
-                if (data?.newRole !== data?.currentRole)
+                if ((data?.newRole !== data?.currentRole) && (data?.newRole !== undefined))
                 {
                   changePermission.mutate({
                     userId: data?.userId,
@@ -143,14 +143,14 @@ const Eggsex: NextPage = () => {
                       | "EXEC",
                   });
                 }
-                if (data?.currentisExec !== data?.newisExec)
+                if ((data?.currentisExec !== data?.newisExec) && (data?.newisExec !== undefined))
                 {
                   changeIsExec.mutate({
                     id: person.id,
                     isExec: data?.newisExec as boolean,
                   });
                 }
-                if (data?.currentPosition !== data?.newPosition)
+                if ((data?.currentPosition !== data?.newPosition) && (data?.newPosition !== undefined))
                 {
                   changePosition.mutate({
                     id: person.id,
