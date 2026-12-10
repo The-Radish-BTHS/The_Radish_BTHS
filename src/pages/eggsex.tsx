@@ -25,7 +25,6 @@ import RequiredUserWrapper from "@components/required-user-wrapper";
 import { useState } from "react";
 import { Person, User, UserPermission } from "@prisma/client";
 import Button from "@components/button";
-import PersonCard from "@components/cards/person-card";
 
 const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
@@ -212,7 +211,7 @@ const Eggsex: NextPage = () => {
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
-                      setData(prev => ({...prev, currentisExec: person.isExec}));
+                      setData(prev => ({...prev, currentisExec: person.isExec, currentPosition: person.position}));
                       setPosition(person.position);
                     }
                   }
@@ -276,7 +275,7 @@ const Eggsex: NextPage = () => {
               <Button
                 width="20rem"
                 onClick={() => onOpen()}
-                /*disabled={!((data?.userId !== undefined) && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}*/>
+                disabled={!((data?.userId !== undefined) && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}>
                 Save info
               </Button>
             </Flex>
@@ -291,7 +290,6 @@ const Eggsex: NextPage = () => {
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page.
                   Position is the position that is actually shown on the people page.
                 </Text>
-                <PersonCard name={person?.name ?? ""} id={person?.id ?? ""} slug={person?.slug ?? ""} description={person?.description ?? ""} image="" gradYear={person?.gradYear ?? 2000} position={position} isExec={isExec} styles={{ mb: "2rem" }} />
             </Flex>
           </Collapse>
         </Accordion>
