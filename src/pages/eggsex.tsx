@@ -275,7 +275,7 @@ const Eggsex: NextPage = () => {
               <Button
                 width="20rem"
                 onClick={() => onOpen()}
-                disabled={!(data?.userId && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}>
+                disabled={!((data?.userId !== undefined) && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}>
                 Save info
               </Button>
             </Flex>
@@ -290,7 +290,7 @@ const Eggsex: NextPage = () => {
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page.
                   Position is the position that is actually shown on the people page.
                 </Text>
-                <PersonCard position={position} isExec={isExec} {...person} styles={{ mb: "2rem" }} />
+                <PersonCard {...person} position={position} isExec={isExec} styles={{ mb: "2rem" }} />
             </Flex>
           </Collapse>
         </Accordion>
