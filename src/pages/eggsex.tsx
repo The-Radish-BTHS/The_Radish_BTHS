@@ -94,6 +94,7 @@ const Eggsex: NextPage = () => {
 
   const [data, setData] = useState<{
     userId?: string;
+    personId?: string;
     currentRole?: string;
     newRole?: string;
     currentisExec?: boolean;
@@ -101,8 +102,6 @@ const Eggsex: NextPage = () => {
     currentPosition?: string;
     newPosition?: string;
   }>();
-
-  let person: any;
 
   const [permission, setPermission] = useState<UserPermission>(UserPermission.NORMIE); //state of permission detector
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
@@ -128,7 +127,7 @@ const Eggsex: NextPage = () => {
 
             <ModalFooter>
               <Button onClick={() => {
-                console.log(data, person);
+                console.log(data);
                 if (!(data?.userId && ((data?.newRole !== data?.currentRole) || (data?.newisExec !== data?.currentisExec) || (data?.newPosition as string !== data?.currentPosition)))) return;
 
                 if ((data?.newRole !== data?.currentRole) && (data?.newRole !== undefined))
@@ -146,14 +145,14 @@ const Eggsex: NextPage = () => {
                 if ((data?.currentisExec !== data?.newisExec) && (data?.newisExec !== undefined))
                 {
                   changeIsExec.mutate({
-                    id: person.id,
+                    id: data?.personId as string,
                     isExec: data?.newisExec as boolean,
                   });
                 }
                 if ((data?.currentPosition !== data?.newPosition) && (data?.newPosition !== undefined))
                 {
                   changePosition.mutate({
-                    id: person.id,
+                    id: data?.personId as string,
                     position: data?.newPosition as string,
                   });
                 }
@@ -195,12 +194,12 @@ const Eggsex: NextPage = () => {
                   //typescript doesn't want null references i guess
                   if ((user !== undefined) && (user !== null))
                   {
-                    person = await utils.person.getById.fetch({id: user.personId,});
+                    const person = await utils.person.getById.fetch({id: user.personId,});
                     if ((person !== undefined) && (person !== null))
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
-                      setData(prev => ({...prev, currentisExec: person.isExec, currentPosition: person.position}));
+                      setData(prev => ({...prev, currentisExec: person.isExec, currentPosition: person.position, personId: user.personId}));
                       setPosition(person.position);
                     }
                   }
