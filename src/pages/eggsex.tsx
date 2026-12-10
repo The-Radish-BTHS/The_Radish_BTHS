@@ -123,7 +123,8 @@ const Eggsex: NextPage = () => {
             <ModalBody>
               <Text>You are changing</Text>
               <Text>{data?.currentRole ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
-              <Text>{String(data?.currentisExec) ?? "ERROR"} --&gt; {String(data?.newisExec) ?? "No change"}</Text>
+              <Text>{String(data?.currentisExec) ?? "ERROR"} --&gt; {String(data?.newisExec ?? "No change")}</Text>
+              <Text>{data?.currentPosition ?? "ERROR"} --&gt; {data?.newPosition ?? "No change"}</Text>
             </ModalBody>
 
             <ModalFooter>
@@ -206,7 +207,7 @@ const Eggsex: NextPage = () => {
                   if ((user !== undefined) && (user !== null))
                   {
                     person = await utils.person.getById.fetch({id: user.personId,});
-                    console.log(person);
+                    console.log(data);
                     if ((person !== undefined) && (person !== null))
                     {
                       setPermission(user.permission);
