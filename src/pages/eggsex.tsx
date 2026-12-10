@@ -274,8 +274,8 @@ const Eggsex: NextPage = () => {
               w="40rem"
               justifyContent="space-between">
                 <Text>
-                  Permissions determine what dashboards the person can access.
-                  Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page.
+                  Permissions determine what dashboards the person can access. <br />
+                  Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page. <br />
                   Position is the position that is actually shown on the people page.
                 </Text>
             </Flex>
