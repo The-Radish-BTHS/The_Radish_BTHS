@@ -195,11 +195,11 @@ const Eggsex: NextPage = () => {
                 w="15rem"
                 onChange={async (e) => {
                   const new_data = JSON.parse(e.target.value);
-                  setData({
-                    ...data,
+                  setData(prev => ({
+                    ...prev,
                     userId: new_data.id,
                     currentRole: new_data.role,
-                  });
+                  }));
                   const user = await utils.user.getById.fetch({id: new_data.id,});
                   console.log(user);
 
@@ -212,7 +212,7 @@ const Eggsex: NextPage = () => {
                     {
                       setPermission(user.permission);
                       setisExec(person.isExec);
-                      setData({...data, currentisExec: person.isExec});
+                      setData(prev => ({...prev, currentisExec: person.isExec}));
                       setPosition(person.position);
                     }
                   }
@@ -248,7 +248,7 @@ const Eggsex: NextPage = () => {
                 variant="flushed"
                 borderColor="black"
                 w="15rem"
-                onChange={(e) => {setData({ ...data, newRole: e.target.value }); setPermission(e.target.value as UserPermission);}}>
+                onChange={(e) => {setData({ ...data, newRole: e.target.value}); setPermission(e.target.value as UserPermission);}}>
                 <option value={UserPermission.NORMIE}>Normie (lame)</option>
                 <option value={UserPermission.ARTIST}>Graphics Team</option>
                 <option value={UserPermission.EDITOR}>Editing Team</option>
@@ -291,7 +291,7 @@ const Eggsex: NextPage = () => {
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page.
                   Position is the position that is actually shown on the people page.
                 </Text>
-                <PersonCard {...person} position={position} isExec={isExec} styles={{ mb: "2rem" }} />
+                <PersonCard name={person.name} id={person.id} slug={person.slug} description={person.description} image="" gradYear={person.gradYear} position={position} isExec={isExec} styles={{ mb: "2rem" }} />
             </Flex>
           </Collapse>
         </Accordion>
