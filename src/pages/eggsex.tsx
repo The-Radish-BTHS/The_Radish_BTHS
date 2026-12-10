@@ -275,7 +275,7 @@ const Eggsex: NextPage = () => {
               <Button
                 width="20rem"
                 onClick={() => onOpen()}
-                disabled={!((data?.userId !== undefined) && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}>
+                /*disabled={!((data?.userId !== undefined) && ((permission !== data?.currentRole) || (isExec !== data?.currentisExec) || (position as string !== data?.currentPosition)))}*/>
                 Save info
               </Button>
             </Flex>
