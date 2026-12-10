@@ -128,17 +128,8 @@ const Eggsex: NextPage = () => {
 
             <ModalFooter>
               <Button onClick={() => {
+                console.log(data);
                 if (!(data?.userId && ((data?.newRole !== data?.currentRole) || (data?.newisExec !== data?.currentisExec) || (data?.newPosition as string !== data?.currentPosition)))) return;
-                if (
-                  ![
-                    "NORMIE",
-                    "EDITOR",
-                    "ARTIST",
-                    "TEAMS_MEMBER",
-                    "EXEC",
-                  ].includes(data.newRole ?? "")
-                )
-                  return;
 
                 if (data?.newRole !== data?.currentRole)
                 {
