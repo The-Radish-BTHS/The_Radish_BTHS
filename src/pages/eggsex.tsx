@@ -291,7 +291,7 @@ const Eggsex: NextPage = () => {
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page.
                   Position is the position that is actually shown on the people page.
                 </Text>
-                <PersonCard name={person.name} id={person.id} slug={person.slug} description={person.description} image="" gradYear={person.gradYear} position={position} isExec={isExec} styles={{ mb: "2rem" }} />
+                <PersonCard name={person?.name ?? ""} id={person?.id ?? ""} slug={person?.slug ?? ""} description={person?.description ?? ""} image="" gradYear={person?.gradYear ?? 2000} position={position} isExec={isExec} styles={{ mb: "2rem" }} />
             </Flex>
           </Collapse>
         </Accordion>
