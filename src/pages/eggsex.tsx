@@ -128,7 +128,7 @@ const Eggsex: NextPage = () => {
 
             <ModalFooter>
               <Button onClick={() => {
-                console.log(data);
+                console.log(data, person);
                 if (!(data?.userId && ((data?.newRole !== data?.currentRole) || (data?.newisExec !== data?.currentisExec) || (data?.newPosition as string !== data?.currentPosition)))) return;
 
                 if ((data?.newRole !== data?.currentRole) && (data?.newRole !== undefined))
@@ -191,13 +191,11 @@ const Eggsex: NextPage = () => {
                     currentRole: new_data.role,
                   }));
                   const user = await utils.user.getById.fetch({id: new_data.id,});
-                  console.log(user);
 
                   //typescript doesn't want null references i guess
                   if ((user !== undefined) && (user !== null))
                   {
                     person = await utils.person.getById.fetch({id: user.personId,});
-                    console.log(data);
                     if ((person !== undefined) && (person !== null))
                     {
                       setPermission(user.permission);
