@@ -311,7 +311,7 @@ const Eggsex: NextPage = () => {
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page. <br />
                   Position is the position that is actually shown on the people page.
                 </Text>
-                <Button width="20rem" onClick={() => {setDeleteUser(true); onOpen();}} disabled={data?.userId !== undefined}>
+                <Button width="20rem" onClick={() => {setDeleteUser(true); onOpen();}} disabled={data?.userId == undefined}>
                   Delete user
                 </Button>
             </Flex>
