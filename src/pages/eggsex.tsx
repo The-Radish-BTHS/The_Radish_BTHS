@@ -304,14 +304,13 @@ const Eggsex: NextPage = () => {
               alignItems="center"
               gap="1rem"
               mt="1rem"
-              w="40rem"
               justifyContent="space-between">
-                <Text>
+                <Text w="30rem">
                   Permissions determine what dashboards the person can access. <br />
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page. <br />
                   Position is the position that is actually shown on the people page.
                 </Text>
-                <Button width="20rem" onClick={() => {setDeleteUser(true); onOpen();}} disabled={data?.userId == undefined}>
+                <Button width="20rem" ml="auto" onClick={() => {setDeleteUser(true); onOpen();}} disabled={data?.userId == undefined}>
                   Delete user
                 </Button>
             </Flex>
