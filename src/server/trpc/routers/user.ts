@@ -32,6 +32,35 @@ export const userRouter = t.router({
         where: {id: input.id},
       });
     }),
+  deleteAccount: execProcedure
+    .input(
+        z.object({
+          id: z.string(),
+        })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const user = await ctx.prisma.user.findUnique({
+        where: {id: input.id},
+      });
+      await ctx.prisma.$transaction([
+        // delete associated submissions
+        ctx.prisma.submission.deleteMany({
+          where: {
+            userId: input.id,
+          },
+        }),
+        // delete the user
+        ctx.prisma.user.delete({
+          where: {
+            id: input.id,
+          },
+        }),
+        // delete person
+        ctx.prisma.person.delete({
+          where: { id: user?.personId },
+        }),
+      ]);
+    }),
   deleteMyAccount: authedProcedure.mutation(async ({ ctx }) => {
     await ctx.prisma.$transaction([
       // delete associated submissions
