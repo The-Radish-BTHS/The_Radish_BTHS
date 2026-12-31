@@ -170,7 +170,7 @@ export const peopleRouter = t.router({
           }
       )[] = [{ position: "desc" }, { name: "asc" }];
       if (input.who === "execs") {
-        order.splice(0, 0, { gradYear: "desc" });
+        order.splice(0, 0, { gradYear: "desc" }); //sorts execs by gradYear first
       } else {
         order.push({ gradYear: "desc" });
       }
