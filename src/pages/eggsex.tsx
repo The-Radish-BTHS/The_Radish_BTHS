@@ -25,6 +25,7 @@ import RequiredUserWrapper from "@components/required-user-wrapper";
 import { useState } from "react";
 import { Person, User, UserPermission } from "@prisma/client";
 import Button from "@components/button";
+import { UnderlineExtension } from "remirror/extensions";
 
 const Eggsex: NextPage = () => {
   const usersQuery = trpc.user.getAll.useQuery();
@@ -91,6 +92,27 @@ const Eggsex: NextPage = () => {
       });
     },
   });
+  //Called this because I don't want to rename the variable called deleteUser and I forgot that the backend function is called deleteAccount and not deleteUser
+  const deleteAccount = trpc.user.deleteAccount.useMutation({
+    onError(err) {
+      toast({
+        title: `User Deletion errror ${err.data?.httpStatus}: ${err.message}`,
+        status: "error",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+    onSuccess() {
+      toast({
+        title: "User deleted successfully!",
+        status: "success",
+        duration: 4000,
+        position: "bottom-right",
+        isClosable: true,
+      });
+    },
+  });
 
   const [data, setData] = useState<{
     userId?: string;
@@ -107,11 +129,14 @@ const Eggsex: NextPage = () => {
   const [isExec, setisExec] = useState<boolean>(false); //state of checkbox
   const [position, setPosition] = useState<string>("N/A"); //state of position text box
 
+  const [deleteUser, setDeleteUser] = useState<boolean>(false); //true if button to delete the current user is pressed
+
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
     <Layout title="Eggsex">
       <RequiredUserWrapper roleNeeded="exec">
+        {/*ModalOverlay for Confirmation so people don't do changes they don't want to undo*/}
         <Modal isOpen={isOpen} onClose={onClose}>
           <ModalOverlay/>
           <ModalContent>
@@ -119,7 +144,7 @@ const Eggsex: NextPage = () => {
             <ModalCloseButton/>
 
             <ModalBody>
-              <Text>You are changing</Text>
+              <Text>{deleteUser ? <Text fontSize="2x1" fontWeight="bold">You are deleting this user!!!</Text> : "You are changing"}</Text> {/*Don't question why there is two Text tags*/}
               <Text>{data?.currentRole ?? "ERROR"} --&gt; {data?.newRole ?? "No change"}</Text>
               <Text>{data?.currentisExec ?? "ERROR" ? "exec stamp" : "no exec stamp"} --&gt; {data?.newisExec ?? "No change"  ? "exec stamp" : "no exec stamp"}</Text>
               <Text>{data?.currentPosition ?? "ERROR"} --&gt; {data?.newPosition ?? "No change"}</Text>
@@ -128,6 +153,14 @@ const Eggsex: NextPage = () => {
             <ModalFooter>
               <Button onClick={() => {
                 console.log(data);
+
+                if ((data?.userId !== undefined) && deleteUser)
+                {
+                  deleteAccount.mutate({id: data?.userId});
+                  onClose();
+                  return;
+                }
+
                 if (!(data?.userId && ((data?.newRole !== data?.currentRole) || (data?.newisExec !== data?.currentisExec) || (data?.newPosition as string !== data?.currentPosition)))) return;
 
                 if ((data?.newRole !== data?.currentRole) && (data?.newRole !== undefined))
@@ -158,7 +191,7 @@ const Eggsex: NextPage = () => {
                 }
                 onClose();
               }}>
-                Confirm changes
+                {deleteUser ? "Confirm deletion" : "Confirm changes" /*Should I have put the Confirm part outside of this?*/}
               </Button>
             </ModalFooter>
           </ModalContent>
@@ -166,7 +199,7 @@ const Eggsex: NextPage = () => {
         <Flex flexDir="column">
           <Heading textAlign="center" w="100%">Dashboard of execution</Heading>
           <Text textAlign="center" mb="2rem">
-            The dashboard for executing many different functions
+            The dashboard for executing peopl-I mean functions
           </Text>
         </Flex>
         <Accordion defaultIndex={[0]} allowMultiple>
@@ -278,6 +311,9 @@ const Eggsex: NextPage = () => {
                   Shows as executive dictates whether or not the person has the executive stamp next to their name on the people page. <br />
                   Position is the position that is actually shown on the people page.
                 </Text>
+                <Button width="20rem" onClick={() => {setDeleteUser(true); onOpen();}} disabled={data?.userId !== undefined}>
+                  Delete user
+                </Button>
             </Flex>
           </Collapse>
         </Accordion>
