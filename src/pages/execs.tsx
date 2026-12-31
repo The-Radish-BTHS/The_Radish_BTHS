@@ -36,19 +36,17 @@ const Execs: NextPage = () => {
           thou
         </Link>
       </Text>
-      <Flex justifyContent="center" w="100%">
-        <Text>People shown: </Text>
-        <Select
-          value={execsShown}
-          variant="flushed"
-          borderColor="black"
-          w="25rem"
-          onChange={(e) => {setExecsShown(e.target.value as "current" | "former" | "both");}}>
-          <option value="former">Only former execs</option>
-          <option value="current">Only current execs</option>
-          <option value="both">All execs</option>
-        </Select>
-      </Flex>
+      <Select
+        value={execsShown}
+        variant="flushed"
+        borderColor="black"
+        w="15rem"
+        mb="4"
+        onChange={(e) => {setExecsShown(e.target.value as "current" | "former" | "both");}}>
+        <option value="former">Only former execs</option>
+        <option value="current">Only current execs</option>
+        <option value="both">All execs</option>
+      </Select>
       <NothingHereWrapper valid={(execs || []).length > 0}>
         <OnBottom onBottom={() => execsQuery.fetchNextPage()}>
           <MasonryLayout numItems={execs?.length}>
